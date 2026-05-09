@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .contact-section {
+      background: linear-gradient(135deg, #0d6efd 10%, #6610f2 90%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/connected.png') repeat;
+      opacity: 0.15;
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #0dcaf0, #6610f2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      color: #fff;
+    }
+
+    .info-card {
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .form-control {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.25);
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .map-container iframe {
+      border-radius: 10px;
+    }
+
+    .btn-info {
+      background: linear-gradient(90deg, #0dcaf0, #0d6efd);
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-info:hover {
+      background: linear-gradient(90deg, #0d6efd, #6610f2);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .lead { font-size: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <span class="fs-5"> SVU-EVENTS</span>
+    </a>
+    <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <i class="bi bi-list fs-1"></i>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center gap-lg-3 text-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="contact-section position-relative py-5 text-light">
+  <div class="overlay"></div>
+
+  <div class="container position-relative">
+    <div class="text-center mb-5">
+      <h1 class="display-5 fw-bold text-white">Get in Touch</h1>
+      <p class="lead mx-auto" style="max-width: 700px;">
+          Have an event idea, a partnership proposal, or feedback? We’d love to hear from you!
+      </p>
+    </div>
+
+    <div class="row justify-content-center align-items-stretch g-4">
+      <div class="col-lg-6">
+        <div class="info-card h-100 p-4 shadow-lg rounded-4">
+          <h4 class="mb-4"><i class="bi bi-geo-alt-fill text-info me-2"></i> Our Location</h4>
+          <p class="mb-3"><i class="bi bi-building me-2"></i> Damascus, Syria</p>
+          <p class="mb-3"><i class="bi bi-telephone me-2"></i> +963 999 888 777</p>
+          <p><i class="bi bi-envelope me-2"></i>  SVU-EVENTS@gmail.com</p>
+
+          <div class="map-container mt-4 rounded-3 overflow-hidden shadow-sm">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10646.721310585028!2d36.2826!3d33.5138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e0b5be59e8a9%3A0x6276f4f3a4c4b7db!2sDamascus!5e0!3m2!1sen!2ssy!4v1677433489362"
+              width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="contact-card glass-card p-4 rounded-4 shadow-lg">
+          <h4 class="mb-4"><i class="bi bi-send-fill text-info me-2"></i> Send a Message</h4>
+
+          <form id="contactForm">
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name *</label>
+              <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email *</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Message *</label>
+              <textarea class="form-control" id="message" rows="5" placeholder="Write your message..." required></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-info text-white w-100 fw-bold">
+              <i class="bi bi-send-fill me-2"></i> Send Message
+            </button>
+
+            <div class="alert alert-success mt-3 d-none" id="successMsg">
+              <i class="bi bi-check-circle-fill me-2"></i> Thank you! Your message has been sent successfully.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section text-center text-white">
+  <div class="container py-5">
+    <h5 class="fw-bold mb-4">Follow Us</h5>
+    <div class="d-flex justify-content-center gap-3 mb-4">
+      <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <hr class="footer-divider mx-auto opacity-25" />
+    <p class="small mt-3 mb-0 opacity-75">
+      © 2026 All rights reserved |  SVU-EVENTS
+    </p>
+  </div>
+</footer>
+
+<button id="scrollTopBtn"><i class="bi bi-arrow-up"></i></button>
+
+<script>
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successMsg = document.getElementById('successMsg');
+
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    const originalContent = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Sending...';
+
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalContent;
+      successMsg.classList.remove('d-none');
+      contactForm.reset();
+      
+      setTimeout(() => { successMsg.classList.add('d-none'); }, 5000);
+    }, 1500);
+  });
+</script>
+
+<script src="assets/JS/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

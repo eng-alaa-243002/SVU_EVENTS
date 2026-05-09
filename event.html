@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body { background-color: #0b0e14; }
+    .event-spotlight {
+      background: radial-gradient(circle at top right, #6610f220, transparent),
+                  radial-gradient(circle at bottom left, #0d6efd20, transparent);
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .image-frame { border-radius: 2rem; overflow: hidden; box-shadow: 0 20px 40px rgba(13, 110, 253, 0.2); }
+    .event-img { width: 100%; height: 450px; object-fit: cover; }
+    .event-badge { background: linear-gradient(90deg, #0dcaf0, #0d6efd); top: 20px; left: 20px; z-index: 10; letter-spacing: 2px; }
+    .text-gradient { background: linear-gradient(90deg, #fff, #0dcaf0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 3rem; }
+    .info-item { display: flex; align-items: center; margin-bottom: 1.5rem; gap: 15px; }
+    .info-icon { width: 45px; height: 45px; background: rgba(13, 202, 240, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0dcaf0; }
+    .btn-glow { background: #0dcaf0; color: #000; border: none; font-weight: 700; padding: 12px 35px; border-radius: 12px; transition: 0.3s; box-shadow: 0 0 20px rgba(13, 202, 240, 0.3); }
+    .btn-glow:hover { background: #fff; transform: scale(1.05); }
+    .related-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.5rem; transition: 0.3s; overflow: hidden; cursor: pointer; }
+    .related-card:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-5px); }
+    .related-card img { height: 150px; width: 100%; object-fit: cover; }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <span class="fs-5"> SVU-EVENTS</span>
+    </a>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center gap-lg-3 text-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="event-spotlight py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="image-frame position-relative shadow-lg">
+          <div class="event-badge position-absolute px-3 py-1 rounded-pill text-white fw-bold" id="eventCategory">CATEGORY</div>
+          <img id="eventImage" src="" class="img-fluid event-img" alt="Event">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass-card text-light">
+          <h1 id="eventTitle" class="fw-bold mb-4 text-gradient">Event Title</h1>
+          <div class="info-item">
+            <div class="info-icon"><i class="bi bi-geo-alt"></i></div>
+            <div><small class="text-info d-block">Location</small><span id="eventPlace" class="fs-5">---</span></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="bi bi-calendar3"></i></div>
+            <div><small class="text-info d-block">Date & Time</small><span id="eventDate" class="fs-5">---</span></div>
+          </div>
+          <p id="eventDescription" class="lead text-white-50 mb-4 mt-4">---</p>
+          <button class="btn btn-glow w-100 w-md-auto"><i class="bi bi-ticket-perforated-fill me-2"></i> RESERVE YOUR SEAT</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 pt-5">
+      <h3 class="text-center mb-5 text-light fw-bold">Related Events</h3>
+      <div class="row justify-content-center g-4" id="relatedEvents"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section text-center text-white mt-5">
+  <div class="container py-5">
+    <h5 class="fw-bold mb-4">Follow Us</h5>
+    <p class="small mt-3 mb-0 opacity-50">© 2025  SVU-EVENTS | All rights reserved</p>
+  </div>
+</footer>
+
+<script>
+const allEvents = [
+  {
+    title: "Graduation Ceremony of Syrian Virtual University",
+    category: "Educational",
+    place: "Damascus",
+    date: "August 15–20, 2024",
+    description: "An official graduation ceremony...",
+    image: "assets/imgs/img4.jpg"
+  },
+  {
+    title: "Syrian Children and Youth Programming Marathon",
+    category: "Technical",
+    place: "Damascus",
+    date: "August 15–20, 2019",
+    description: "A programming marathon...",
+    image: "assets/imgs/img5.jpg"
+  },
+  {
+    title: "Workshop on Evaluating Virtual Education",
+    category: "Educational",
+    place: "Damascus",
+    date: "August 15–20, 2017",
+    description: "A workshop focused on assessing...",
+    image: "assets/imgs/img6.jpg"
+  },
+  {
+    title: "Syrian Knowledge Content Conference",
+    category: "Culture",
+    place: "Damascus",
+    date: "TBA", 
+    description: "A conference dedicated...",
+    image: "assets/imgs/img1.jpg"
+  }
+];
+
+function loadEventDetails() {
+    const eventData = JSON.parse(localStorage.getItem("selectedEvent"));
+    if (!eventData) { window.location.href = "events.html"; return; }
+
+    document.getElementById("eventTitle").textContent = eventData.title;
+    document.getElementById("eventCategory").textContent = eventData.category;
+    document.getElementById("eventPlace").textContent = eventData.place;
+    document.getElementById("eventDate").textContent = eventData.date;
+    document.getElementById("eventDescription").textContent = eventData.description;
+    document.getElementById("eventImage").src = eventData.image;
+
+    let related = allEvents.filter(ev => 
+        ev.category.toLowerCase() === eventData.category.toLowerCase() && 
+        ev.title !== eventData.title
+    );
+
+    if (related.length === 0) {
+        related = allEvents.filter(ev => ev.title !== eventData.title).slice(0, 3);
+    }
+
+    renderRelatedEvents(related);
+}
+
+function renderRelatedEvents(events) {
+    const container = document.getElementById("relatedEvents");
+    container.innerHTML = "";
+
+    events.forEach(ev => {
+      container.innerHTML += `
+        <div class="col-md-4 col-sm-6">
+          <div class="related-card text-light" onclick='updateView(${JSON.stringify(ev)})'>
+            <img src="${ev.image}" alt="${ev.title}">
+            <div class="p-3">
+              <h6 class="fw-bold text-info mb-1">${ev.title}</h6>
+              <p class="small mb-0 opacity-75"><i class="bi bi-geo-alt"></i> ${ev.place}</p>
+            </div>
+          </div>
+        </div>`;
+    });
+}
+
+window.updateView = function(newEvent) {
+    localStorage.setItem("selectedEvent", JSON.stringify(newEvent));
+    loadEventDetails();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+document.addEventListener("DOMContentLoaded", loadEventDetails);
+</script>
+</body>
+</html>
